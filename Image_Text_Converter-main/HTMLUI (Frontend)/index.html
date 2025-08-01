@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Text Extraction</title>
+    <style>
+        body {
+            background-image: url('https://images.pexels.com/photos/255379/pexels-photo-255379.jpeg?cs=srgb&dl=pexels-padrinan-255379.jpg&fm=jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed; 
+            color: white; 
+            font-family: Arial, sans-serif; 
+        }
+
+        #imagePreview {
+            margin-top: 20px;
+            max-width: 100%;
+            max-height: 400px;
+            display: none;
+        }
+        
+        #uploadedImageContainer {
+            margin-top: 20px;
+        }
+
+        h1 {
+            color: #FFC0CB; 
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+        }
+
+        h2 {
+            color: white; 
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); 
+        }
+
+        p {
+            color: black; 
+            background-color: lightyellow; 
+            padding: 10px; 
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center;">IMAGE TEXT EXTRACTOR</h1>
+
+    <!-- Form to upload an image -->
+    <form action="/" method="POST" enctype="multipart/form-data">
+        <label for="file">Choose an Image:</label>
+        <input type="file" name="file" id="fileInput" onchange="previewImage()">
+        <button type="submit" class="btn btn-success">Upload and Extract Text</button>
+    </form>
+
+    <!-- Display Uploaded Image after it is selected -->
+    <div id="uploadedImageContainer">
+        {% if not image_url %}
+        <h2>Uploaded Image:</h2>
+        {% endif %}
+        <img id="imagePreview" src="" alt="Uploaded Image Preview">
+    </div>
+
+    {% if extracted_text %}
+    <h2>Extracted Text:</h2>
+    <p>{{ extracted_text }}</p> <!-- Text will now be highlighted with light yellow background -->
+    {% endif %}
+
+    <script>
+        function previewImage() {
+            const fileInput = document.getElementById('fileInput');
+            const imagePreview = document.getElementById('imagePreview');
+            
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onloadend = function() {
+                imagePreview.src = reader.result; 
+                imagePreview.style.display = 'block';
+            }
+
+            if (file) {
+                reader.readAsDataURL(file); 
+            }
+        }
+    </script>
+</body>
+</html>
